@@ -2,7 +2,7 @@
 (() => {
   const H = document.documentElement; H.classList.add('nativa');
   const en = new TextEncoder(), de = new TextDecoder(), S = crypto.subtle, rnd = n => crypto.getRandomValues(new Uint8Array(n)), b64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), t64 = u => { let t = ''; for (let i = 0; i < u.length; i += 8192) t += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(t); }, esa = u => [...u].map(x => x.toString(16).padStart(2, '0')).join('');
-  const VER = '5aa50f', GIRI = 1e6, FUORI = 18e4, FERMO = 6e5, $ = (s, r = document) => r.querySelector(s);
+  const VER = 'b2f168', GIRI = 1e6, FUORI = 18e4, FERMO = 6e5, $ = (s, r = document) => r.querySelector(s);
   /* ---- archivio sul telefono: ogni voce è cifrata, anche il suo nome ---- */
   let dbp; const apri = () => dbp ||= new Promise((ok, no) => { const r = indexedDB.open('mercati-cassaforte', 1); r.onupgradeneeded = () => r.result.createObjectStore('c'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const tx = async (m, f) => { const d = await apri(); return new Promise((ok, no) => { const t = d.transaction('c', m), q = f(t.objectStore('c')); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); };
