@@ -7,3 +7,5 @@
 .nativa #toro :is(.tl,.tb){animation:none}
 #serratura{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}#serratura[hidden]{display:none}#serratura form{width:100%;max-width:380px;display:grid;gap:14px}#serratura h2{font-size:26px}#serratura label{display:block;color:var(--mut);font-size:15px}#serratura input{display:block;width:100%;margin-top:5px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--alt);color:var(--ink);font:20px Inter,system-ui,sans-serif}#serratura .btn{padding:14px;text-align:center}#sr-m{min-height:1.5em}
 .coperta body::after{content:"";position:fixed;inset:0;z-index:300;background:var(--bg)}
+
+#cima{position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));background-color:var(--bg);z-index:4;pointer-events:none}
