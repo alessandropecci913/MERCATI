@@ -9,3 +9,7 @@
 .coperta body::after{content:"";position:fixed;inset:0;z-index:300;background:var(--bg)}
 
 #cima{position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));background-color:var(--bg);z-index:4;pointer-events:none}
+/* la pagina è rimpicciolita (--z): lo spazio dell'orologio va riportato alla misura vera */
+.nativa .top{padding-top:calc(env(safe-area-inset-top,0px) / var(--z,1))}#cima{height:max(12px,calc(env(safe-area-inset-top,0px) / var(--z,1)))}
+/* barra abbassata: resta sotto la fascia che iOS sfoca, circa 40 punti oltre l'orologio */
+.giu .top{padding-top:calc((env(safe-area-inset-top,0px) + 38px) / var(--z,1))}
