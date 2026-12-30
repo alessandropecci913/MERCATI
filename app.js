@@ -327,7 +327,7 @@ function titoliInit() {
   if (!secs.includes(st.sec)) st.sec = '';
   $('fsec').value = st.sec; $('q').value = st.q;
   $('fview').innerHTML = Object.entries(VIEWS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join(''); $('fview').value = st.view;
-  $('fset').outerHTML = `<div id="fset" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">${seg('set', Object.entries(SETS).map(([k, v]) => [k, v[0]]), st.set)}<button class="btn ghost" id="e-add">Aggiungi titolo</button></div>`;
+  $('fset').outerHTML = `<div id="fset" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">${seg('set', Object.entries(SETS).map(([k, v]) => [k, v[0]]), st.set).replace('● Portafoglio', '●<span class="tx"> Portafoglio</span>').replace('★ Seguiti', '★<span class="tx"> Seguiti</span>')}<button class="btn ghost" id="e-add">Aggiungi titolo</button></div>`;
   titoli();
 }
 function titoli() {
@@ -337,6 +337,7 @@ function titoli() {
   { const n = D.stocks.filter(s => mvIs(s)).length; $('cnt').insertAdjacentHTML('beforeend', ` Righe <span class="up">verdi</span> e <span class="dn">rosse</span>: movimento ${mvS === 'u' ? 'insolito' : `oltre il ${mvS}%`} nell’ultima seduta (${n}).`); }
   if (!$('mkleg')) $('cnt').insertAdjacentHTML('afterend', `<div id="mkleg">${brLeg()}</div>`);
   $('list').innerHTML = a.length ? tbl('tit-' + st.view, [['Nome', nmk, r => r.n], ...VIEWS[st.view][1].map(k => COL[k])], a, { attr: mvA, group: 'sec', tall: a.length > 12, name: 'Titoli' }) : `<div style="padding:24px 0"><p class="mut">Nessun titolo con questi filtri.</p>${q && !st.sec && st.set === 'all' ? `<button class="btn" id="e-add" style="margin-top:12px">Aggiungi «${esc(st.q.trim())}»</button>` : ''}</div>`;
+  const nf0 = (st.sec ? 1 : 0) + (st.view !== 'all' ? 1 : 0); $('tfo').textContent = nf0 ? `Filtri (${nf0})` : 'Filtri';
   fitTitoli();
 }
 // Riduce i caratteri quanto basta per far stare le colonne nello schermo, senza scendere sotto 9 px
@@ -2731,6 +2732,8 @@ function ocSet(v) {
   ocOn = v; try { localStorage.setItem('pm-oc', v ? '1' : ''); } catch { } const b = $('oc'); if (b) { b.setAttribute('aria-pressed', v); b.textContent = v ? 'Mostra €' : 'Nascondi €'; }
   ocMo.disconnect(); if (v) { ocMo.observe(document.body, { childList: true, subtree: true, characterData: true }); ocHide(document.body); } else if (D) { if ($('dlg').open) $('dlg').close(); const y = scrollY; go(1); scrollTo(0, y); }
 }
+if (matchMedia('(max-width:760px)').matches) $('q').placeholder = 'Cerca titolo';
+$('tfo').addEventListener('click', () => { const o = $('p-titoli').classList.toggle('tfx'); $('tfo').setAttribute('aria-expanded', o); $('tfo').classList.toggle('ghost', !o); });
 $('oc').addEventListener('click', () => ocSet(!ocOn)); ocSet(ocOn);
 /* la chiave si legge solo dal link privato: va copiata una volta nell'app web */
 function chiaveBox() {
